@@ -2,7 +2,7 @@ from src.product import Product
 
 
 class Category:
-    """Класс для описания категории товаров."""
+    """Класс для описания категории товаров"""
 
     name: str
     description: str

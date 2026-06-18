@@ -2,7 +2,7 @@ from src.category import Category
 
 
 def test_category_init(category: Category) -> None:
-    """Проверяет корректность создания объекта Category."""
+    """Проверяет корректность создания объекта Category"""
 
     assert category.name == "Смартфоны"
     assert category.description == "Смартфоны для повседневного использования"

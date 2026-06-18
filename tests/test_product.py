@@ -2,7 +2,7 @@ from src.product import Product
 
 
 def test_product_init(product_1: Product) -> None:
-    """Проверяет корректность создания объекта Product."""
+    """Проверяет корректность создания объекта Product"""
 
     assert product_1.name == "Samsung Galaxy S23 Ultra"
     assert product_1.description == "256GB, Серый цвет"

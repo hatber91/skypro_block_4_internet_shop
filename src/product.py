@@ -1,5 +1,5 @@
 class Product:
-    """Класс для описания товара."""
+    """Класс для описания товара"""
 
     name: str
     description: str

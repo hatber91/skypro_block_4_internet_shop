@@ -92,3 +92,15 @@ def test_price_decrease_cancelled(mock_input, product_1: Product) -> None:
     product_1.price = 100000.0
 
     assert product_1.price == 180000.0
+
+
+def test_product_str(product_1: Product) -> None:
+    """Проверяет строковое представление товара."""
+
+    assert str(product_1) == "Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт."
+
+
+def test_product_add(product_1: Product, product_2: Product) -> None:
+    """Проверяет сложение двух товаров."""
+
+    assert product_1 + product_2 == 2580000.0

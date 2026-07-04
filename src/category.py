@@ -19,6 +19,16 @@ class Category:
         Category.category_count += 1
         Category.product_count += len(products)
 
+    def __str__(self) -> str:
+        """Возвращает строковое представление категории."""
+
+        total_quantity = 0
+
+        for product in self.__products:
+            total_quantity += product.quantity
+
+        return f"{self.name}, количество продуктов: {total_quantity} шт."
+
     @property
     def products(self) -> str:
         """Возвращает список товаров в виде строки"""
@@ -26,9 +36,15 @@ class Category:
         result = ""
 
         for product in self.__products:
-            result += f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n"
+            result += f"{str(product)}\n"
 
         return result
+
+    @property
+    def product_objects(self) -> list[Product]:
+        """Возвращает список объектов товаров."""
+
+        return self.__products
 
     def add_product(self, product: Product) -> None:
         """Добавляет товар в категорию"""

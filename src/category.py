@@ -46,8 +46,11 @@ class Category:
 
         return self.__products
 
-    def add_product(self, product: Product) -> None:
+    def add_product(self, product: object) -> None:
         """Добавляет товар в категорию"""
+
+        if not isinstance(product, Product):
+            raise TypeError("Можно добавлять только товары или их наследников")
 
         self.__products.append(product)
         Category.product_count += 1

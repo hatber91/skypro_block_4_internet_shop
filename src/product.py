@@ -1,3 +1,5 @@
+from typing import cast
+
 class Product:
     """Класс для описания товара"""
 
@@ -19,6 +21,11 @@ class Product:
 
     def __add__(self, other: "Product") -> float:
         """Возвращает общую стоимость двух товаров на складе."""
+
+        if type(self) is not type(other):
+            raise TypeError("Нельзя складывать товары разных классов")
+
+        other_product = cast(Product, other)
 
         return self.price * self.quantity + other.price * other.quantity
 
@@ -59,3 +66,52 @@ class Product:
                     return product
 
         return cls(product_data["name"], product_data["description"], product_data["price"], product_data["quantity"])
+
+
+class Smartphone(Product):
+    """Класс для описания смартфона."""
+
+    efficiency: float
+    model: str
+    memory: int
+    color: str
+
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        efficiency: float,
+        model: str,
+        memory: int,
+        color: str,
+    ) -> None:
+        super().__init__(name, description, price, quantity)
+        self.efficiency = efficiency
+        self.model = model
+        self.memory = memory
+        self.color = color
+
+
+class LawnGrass(Product):
+    """Класс для описания газонной травы."""
+
+    country: str
+    germination_period: str
+    color: str
+
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        country: str,
+        germination_period: str,
+        color: str,
+    ) -> None:
+        super().__init__(name, description, price, quantity)
+        self.country = country
+        self.germination_period = germination_period
+        self.color = color

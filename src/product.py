@@ -1,6 +1,8 @@
-from typing import cast
+from src.base_product import BaseProduct
+from src.print_mixin import PrintMixin
 
-class Product:
+
+class Product(PrintMixin, BaseProduct):
     """Класс для описания товара"""
 
     name: str
@@ -13,6 +15,12 @@ class Product:
         self.description = description
         self.__price = price
         self.quantity = quantity
+        super().__init__()
+
+    def __repr__(self) -> str:
+        """Возвращает техническое представление объекта."""
+
+        return f"{self.__class__.__name__}('{self.name}', '{self.description}', {self.price}, {self.quantity})"
 
     def __str__(self) -> str:
         """Возвращает строковое представление товара."""
@@ -22,10 +30,11 @@ class Product:
     def __add__(self, other: "Product") -> float:
         """Возвращает общую стоимость двух товаров на складе."""
 
+        if not isinstance(other, Product):
+            raise TypeError("Можно складывать только товары")
+
         if type(self) is not type(other):
             raise TypeError("Нельзя складывать товары разных классов")
-
-        other_product = cast(Product, other)
 
         return self.price * self.quantity + other.price * other.quantity
 

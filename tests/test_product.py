@@ -179,3 +179,33 @@ def test_product_and_smartphone_cannot_be_added() -> None:
 
     with pytest.raises(TypeError):
         product + smartphone
+
+
+def test_print_mixin_product(capsys) -> None:
+    """Проверяет печать при создании Product."""
+
+    Product("Товар", "Описание", 100.0, 5)
+
+    captured = capsys.readouterr()
+
+    assert "Product('Товар', 'Описание', 100.0, 5)" in captured.out
+
+
+def test_print_mixin_smartphone(capsys) -> None:
+    """Проверяет печать при создании Smartphone."""
+
+    Smartphone("Samsung", "Описание", 100000.0, 2, 90.0, "S23", 256, "Черный")
+
+    captured = capsys.readouterr()
+
+    assert "Smartphone('Samsung', 'Описание', 100000.0, 2)" in captured.out
+
+
+def test_print_mixin_lawn_grass(capsys) -> None:
+    """Проверяет печать при создании LawnGrass."""
+
+    LawnGrass("Трава", "Описание", 500.0, 10, "Россия", "7 дней", "Зеленый")
+
+    captured = capsys.readouterr()
+
+    assert "LawnGrass('Трава', 'Описание', 500.0, 10)" in captured.out

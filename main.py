@@ -1,4 +1,7 @@
 from src.category import Category
+
+# from src.category_iterator import CategoryIterator
+# from src.product import LawnGrass, Smartphone
 from src.product import Product
 
 if __name__ == "__main__":

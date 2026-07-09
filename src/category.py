@@ -30,15 +30,11 @@ class Category:
         return f"{self.name}, количество продуктов: {total_quantity} шт."
 
     @property
-    def products(self) -> str:
-        """Возвращает список товаров в виде строки"""
+    def products(self) -> list[Product]:
+        """Возвращает список товаров."""
 
-        result = ""
+        return self.__products
 
-        for product in self.__products:
-            result += f"{str(product)}\n"
-
-        return result
 
     @property
     def product_objects(self) -> list[Product]:

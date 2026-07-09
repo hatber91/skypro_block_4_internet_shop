@@ -14,9 +14,9 @@ def test_category_init(category: Category) -> None:
 def test_category_products_getter(category: Category) -> None:
     """Проверяет геттер товаров."""
 
-    assert category.products == (
-        "Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт.\n" "Iphone 15, 210000.0 руб. Остаток: 8 шт.\n"
-    )
+    assert len(category.products) == 2
+    assert category.products[0].name == "Samsung Galaxy S23 Ultra"
+    assert category.products[1].name == "Iphone 15"
 
 
 def test_add_product(category: Category) -> None:
@@ -26,8 +26,10 @@ def test_add_product(category: Category) -> None:
 
     category.add_product(product)
 
-    assert '55" QLED 4K, 123000.0 руб. Остаток: 7 шт.\n' in category.products
-    assert Category.product_count == 3
+    assert len(category.products) == 3
+    assert category.products[-1].name == '55" QLED 4K'
+    assert category.products[-1].price == 123000.0
+    assert category.products[-1].quantity == 7
 
 
 def test_category_count(category: Category) -> None:
@@ -55,7 +57,9 @@ def test_add_product_accepts_product(category: Category) -> None:
 
     category.add_product(product)
 
-    assert "Обычный товар, 1000.0 руб. Остаток: 10 шт.\n" in category.products
+    assert category.products[-1].name == "Обычный товар"
+    assert category.products[-1].price == 1000.0
+    assert category.products[-1].quantity == 10
 
 
 def test_add_product_accepts_smartphone(category: Category) -> None:
@@ -65,7 +69,9 @@ def test_add_product_accepts_smartphone(category: Category) -> None:
 
     category.add_product(smartphone)
 
-    assert "Samsung, 100000.0 руб. Остаток: 2 шт.\n" in category.products
+    assert category.products[-1].name == "Samsung"
+    assert category.products[-1].price == 100000.0
+    assert category.products[-1].quantity == 2
 
 
 def test_add_product_accepts_lawn_grass(category: Category) -> None:
@@ -75,7 +81,9 @@ def test_add_product_accepts_lawn_grass(category: Category) -> None:
 
     category.add_product(grass)
 
-    assert "Трава, 500.0 руб. Остаток: 10 шт.\n" in category.products
+    assert category.products[-1].name == "Трава"
+    assert category.products[-1].price == 500.0
+    assert category.products[-1].quantity == 10
 
 
 def test_add_product_rejects_not_product(category: Category) -> None:

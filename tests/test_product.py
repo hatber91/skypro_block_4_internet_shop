@@ -201,11 +201,10 @@ def test_print_mixin_smartphone(capsys) -> None:
     assert "Smartphone('Samsung', 'Описание', 100000.0, 2)" in captured.out
 
 
-def test_print_mixin_lawn_grass(capsys) -> None:
-    """Проверяет печать при создании LawnGrass."""
+def test_product_zero_quantity() -> None:
+    """Проверяет ошибку при создании товара с нулевым количеством."""
 
-    LawnGrass("Трава", "Описание", 500.0, 10, "Россия", "7 дней", "Зеленый")
+    with pytest.raises(ValueError) as exc_info:
+        Product("Бракованный товар", "Неверное количество", 1000.0, 0)
 
-    captured = capsys.readouterr()
-
-    assert "LawnGrass('Трава', 'Описание', 500.0, 10)" in captured.out
+    assert str(exc_info.value) == "Товар с нулевым количеством не может быть добавлен"

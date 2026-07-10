@@ -29,12 +29,25 @@ class Category:
 
         return f"{self.name}, количество продуктов: {total_quantity} шт."
 
+    def middle_price(self) -> float:
+        """Возвращает среднюю цену товаров в категории."""
+
+        try:
+            total_price = 0.0
+
+            for product in self.__products:
+                total_price += product.price
+
+            return total_price / len(self.__products)
+
+        except ZeroDivisionError:
+            return 0
+
     @property
     def products(self) -> list[Product]:
         """Возвращает список товаров."""
 
         return self.__products
-
 
     @property
     def product_objects(self) -> list[Product]:

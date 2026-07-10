@@ -91,3 +91,23 @@ def test_add_product_rejects_not_product(category: Category) -> None:
 
     with pytest.raises(TypeError):
         category.add_product("не товар")
+
+
+def test_middle_price() -> None:
+    """Проверяет расчет средней цены товаров."""
+
+    product1 = Product("Товар 1", "Описание", 100.0, 10)
+    product2 = Product("Товар 2", "Описание", 200.0, 5)
+    product3 = Product("Товар 3", "Описание", 300.0, 3)
+
+    category = Category("Категория", "Описание", [product1, product2, product3])
+
+    assert category.middle_price() == 200.0
+
+
+def test_middle_price_empty_category() -> None:
+    """Проверяет среднюю цену в пустой категории."""
+
+    category = Category("Пустая категория", "Описание", [])
+
+    assert category.middle_price() == 0

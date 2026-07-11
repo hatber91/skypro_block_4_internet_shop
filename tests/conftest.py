@@ -6,7 +6,7 @@ from src.product import Product
 
 @pytest.fixture
 def product_1() -> Product:
-    """Возвращает тестовый товар."""
+    """Возвращает тестовый товар"""
 
     return Product("Samsung Galaxy S23 Ultra", "256GB, Серый цвет", 180000.0, 5)
 
